@@ -74,7 +74,10 @@ nav a { font-size: .85rem; text-decoration: none; }
 /* ---------- Evidence ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .cards article { background: #f8faf4; padding: 30px; min-height: 300px; display: flex; flex-direction: column; align-items: flex-start; }
-.cards article a { margin-top: auto; }
+.cards article > a, .card-links { margin-top: auto; }
+.card-links { margin-bottom: 0; }
+.card-links a { display: block; }
+.card-links a + a { margin-top: 6px; }
 .number { display: block; font-size: .72rem; letter-spacing: .1em; margin-bottom: 38px; }
 .cards p, .giving-grid p { font-size: .95rem; }
 .cards a, .giving-grid a { font-size: .85rem; font-weight: 700; }
@@ -195,6 +198,18 @@ nav a { font-size: .85rem; text-decoration: none; }
 .question-box ul { margin: 0; padding-left: 1.2em; }
 .question-box > p { grid-column: 2; font-size: .9rem; }
 
+/* Reading a facility report: PUE and WUE. */
+.metrics-box { margin-top: 24px; padding: 30px; display: grid; grid-template-columns: 1fr 2fr; gap: 20px; background: #f8faf4; border: 1px solid var(--card-line); border-radius: 5px; }
+.metrics-box h3 { margin-bottom: 0; }
+.metrics-box dl { margin: 0; display: grid; gap: 14px; }
+.metrics-box dt { font-weight: 700; }
+.metrics-box dd { margin: 2px 0 0; font-size: .95rem; }
+.metrics-box dl + p { margin-top: 20px; }
+.metrics-box p { font-size: .95rem; margin-bottom: 0; }
+.metrics-box p + p { margin-top: 12px; }
+.metrics-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.metrics-links a { font-size: .85rem; font-weight: 700; }
+
 /* ---------- Giving ---------- */
 .dark { background: var(--ink); color: #f2f6e9; }
 .dark .eyebrow, .tag { color: var(--accent); }
@@ -246,7 +261,8 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
   .reading-key dl { grid-template-columns: 1fr; }
   .detail-content { padding-left: 30px; }
   .pathway summary { gap: 16px; }
-  .terms, .question-box { grid-template-columns: 1fr; }
+  .terms, .question-box, .metrics-box { grid-template-columns: 1fr; }
+  .metrics-box { padding: 24px; }
   .water-split, .question-box > p { grid-column: auto; }
   .local-grid { grid-template-columns: 1fr; gap: 10px; }
   .trace { padding: 24px; }

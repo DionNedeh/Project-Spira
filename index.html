@@ -55,18 +55,31 @@
           <div class="cards">
             <article><span class="number">01</span>
               <h3>Electricity is growing</h3>
-              <p>The International Energy Agency estimates global data centers used about <strong>415 TWh in 2024</strong>, roughly 1.5% of world electricity consumption. Its 2030 base case projects around 945 TWh. Both figures cover more than AI; the future is uncertain.</p><a href="https://www.iea.org/reports/energy-and-ai/executive-summary">Read the IEA analysis ↗</a>
+              <p>The International Energy Agency estimates global data centers used about <strong>415 TWh in 2024</strong>, roughly 1.5% of world electricity consumption. In its 2026 update, IEA estimates demand grew about 17% in 2025, to around 485 TWh, and its central projection is about 950 TWh in 2030, around 3% of global electricity demand. These figures cover more than AI; the future is uncertain.</p><a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">Read IEA’s 2026 update ↗</a>
             </article>
             <article><span class="number">02</span>
               <h3>Water has many paths</h3>
-              <p>Water can be consumed in cooling at a facility and indirectly in electricity generation. Cooling methods, water sources, weather and local water stress all matter. Consumption and withdrawal are different measures.</p><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">Explore Berkeley Lab’s U.S. report ↗</a>
+              <p>Water can be consumed in cooling at a facility and indirectly in electricity generation. IEA notes that the largest share of water use in the data-center value chain is upstream, in power generation, and that cooling which uses less water tends to use more energy. Consumption and withdrawal are different measures.</p><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">Explore Berkeley Lab’s U.S. report ↗</a>
             </article>
             <article><span class="number">03</span>
               <h3>Local context matters</h3>
-              <p>A global total cannot tell a community what a particular facility will use or how its water supply and power system will be affected. Ask for local, independently verifiable information.</p><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">Read IEA’s discussion ↗</a>
+              <p>IEA finds that nearly 40% of the AI-dedicated data-center capacity it identified is in areas with high or extremely high baseline water stress. Even so, a global total cannot tell a community what a particular facility will use or how its water supply and power system will be affected. Ask for local, independently verifiable information.</p><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">Read IEA’s discussion ↗</a>
+            </article>
+            <article><span class="number">04</span>
+              <h3>Some places carry more</h3>
+              <p>Berkeley Lab estimates U.S. data centers used <strong>176 TWh in 2023</strong>, about 4.4% of U.S. electricity, with scenarios of 6.7% to 12% in 2028. In Ireland, official statistics show data centers used 23% of metered electricity in 2025, up from 5% in 2015.</p>
+              <p class="card-links"><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">Berkeley Lab’s U.S. report ↗</a><a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/">Ireland’s official figures ↗</a></p>
+            </article>
+            <article><span class="number">05</span>
+              <h3>Requests vary widely</h3>
+              <p>IEA reports that energy use per AI task has fallen by at least an order of magnitude a year recently, while video generation, reasoning and agentic tasks can use hundreds or thousands of times more energy per query than simple text generation. A measurement study on data-center GPUs found up to 25-fold energy differences between language-model task types. This is why Spira gives no single per-prompt figure.</p><a href="https://arxiv.org/abs/2601.22076">See a measurement study (preprint) ↗</a>
+            </article>
+            <article><span class="number">06</span>
+              <h3>Water estimates disagree</h3>
+              <p>Published estimates of data-center water use vary widely because studies make different choices about what to count and which assumptions to use. One review shows a roughly 24-fold spread in possible U.S. results for 2030 from study-design differences seen in published work. Before comparing two water numbers, check what each one counts.</p><a href="https://arxiv.org/abs/2610.04735">Read the review (preprint) ↗</a>
             </article>
           </div>
-          <p class="note">Evidence snapshot: 9 November 2026. Estimates can change as better data become available. See the <a href="research.md">research notes</a> for scope and limitations.</p>
+          <p class="note">Evidence snapshot: 13 December 2026. Estimates can change as better data become available. See the <a href="research.md">research notes</a> for scope and limitations.</p>
           <div class="reading-key" role="group" aria-labelledby="key-title">
             <h3 id="key-title">How to read the numbers on this page</h3>
             <dl>
@@ -226,13 +239,15 @@
               <p class="kind kind-guide">Qualitative guide</p>
               <h3>Could this work locally?</h3>
               <p>Choose a workload to explore the questions behind a responsible choice.</p>
-              <label for="workload">Your example task</label>
-              <select id="workload" hidden>
-                <option value="notes">Summarize a short set of notes</option>
-                <option value="audio">Transcribe an audio recording</option>
-                <option value="large">Run a large, demanding model</option>
-                <option value="current">Answer questions about recent events</option>
-              </select>
+              <div id="workload-picker" hidden>
+                <label for="workload">Your example task</label>
+                <select id="workload">
+                  <option value="notes">Summarize a short set of notes</option>
+                  <option value="audio">Transcribe an audio recording</option>
+                  <option value="large">Run a large, demanding model</option>
+                  <option value="current">Answer questions about recent events</option>
+                </select>
+              </div>
               <div id="workload-result" aria-live="polite" aria-atomic="true">
                 <h4>Summarize a short set of notes</h4>
                 <p>A smaller local model may be suitable if it fits your device and produces a reliable summary. Check the result against the original notes.</p>
@@ -319,8 +334,30 @@
               <li>What water source will be used, and what are the expected annual and peak withdrawals and consumption?</li>
               <li>How will use change during drought, and who receives public reports?</li>
               <li>What electricity demand is expected, and how will the grid supply it?</li>
+              <li>Will the operator publish its PUE and WUE, and which water does its WUE count?</li>
             </ul>
             <p>Plans are projections. Ask how actual use will be measured and reported once a facility operates.</p>
+          </div>
+          <div class="metrics-box" role="group" aria-labelledby="metrics-title">
+            <div>
+              <p class="eyebrow">Reading a facility report</p>
+              <h3 id="metrics-title">Two ratios you may see</h3>
+            </div>
+            <div>
+              <dl>
+                <div>
+                  <dt>PUE (power usage effectiveness)</dt>
+                  <dd>A facility’s total energy divided by the energy used by its IT equipment. A value closer to 1 means a smaller share goes to cooling and other overheads. It says nothing about how the electricity is generated or how much useful work the computers do with it.</dd>
+                </div>
+                <div>
+                  <dt>WUE (water usage effectiveness)</dt>
+                  <dd>Water divided by IT energy. Definitions differ: the EU reporting scheme counts all water entering the site, and Berkeley Lab separates site WUE, measured at the facility, from source WUE, which adds water used to generate the facility’s electricity. Ask which one a number uses.</dd>
+                </div>
+              </dl>
+              <p>The two can pull against each other: IEA notes that cooling which uses less water tends to use more energy. Berkeley Lab estimates that average PUE across U.S. data centers fell from 1.6 in 2014 to 1.4 in 2023, and cautions that real facilities will likely not perform as well as its simulations assume.</p>
+              <p>In the European Union, data centers with at least 500 kW of installed IT power must report energy and water data, including the inputs for PUE and WUE, to a European database each year. The Commission publishes aggregated figures and keeps each facility’s data confidential. In September 2026 the Commission adopted a further act that would add public labels based on PUE and WUE classes, with the first labels expected from August 2027 if it enters into force.</p>
+              <p class="metrics-links"><a href="https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj/eng">EU Delegated Regulation 2024/1364 ↗</a><a href="https://energy.ec.europa.eu/document/download/b073ba9b-82a8-45cb-b8ba-78dad149e941_en?filename=C_2026_3472_1_EN_ACT_part1_v9.pdf">Commission’s 2026 rating-scheme act (PDF) ↗</a></p>
+            </div>
           </div>
         </div>
       </section>
@@ -360,7 +397,15 @@
                 <li><a href="https://www.iea.org/reports/energy-and-ai/executive-summary">International Energy Agency — Energy and AI (2025), executive summary</a></li>
                 <li><a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai">International Energy Agency — Energy and AI, energy demand from AI</a></li>
                 <li><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">Lawrence Berkeley National Laboratory — 2024 United States Data Center Energy Usage Report</a></li>
-                <li><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">International Energy Agency — Powering Artificial Intelligence, executive summary</a></li>
+                <li><a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">International Energy Agency — Key Questions on Energy and AI (2026), executive summary</a></li>
+                <li><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">International Energy Agency — Powering Artificial Intelligence (2026), executive summary</a></li>
+                <li><a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/">Central Statistics Office (Ireland) — Data Centres Metered Electricity Consumption 2025</a></li>
+                <li><a href="https://arxiv.org/abs/2610.04735">Masanet — Estimating data center water use: Best practices and critical questions (preprint, 2026)</a></li>
+              </ul>
+              <h3>Reporting rules</h3>
+              <ul>
+                <li><a href="https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj/eng">European Commission — Delegated Regulation (EU) 2024/1364, first phase of a Union rating scheme for data centres</a></li>
+                <li><a href="https://energy.ec.europa.eu/document/download/b073ba9b-82a8-45cb-b8ba-78dad149e941_en?filename=C_2026_3472_1_EN_ACT_part1_v9.pdf">European Commission — Delegated Regulation C(2026) 3472 on a common Union rating scheme for data centres (adopted by the Commission on 21 September 2026, PDF)</a></li>
               </ul>
             </div>
             <div>
@@ -385,6 +430,8 @@
               <div><dt>Local or on-device AI</dt><dd>Inference that runs on your own phone, computer or other hardware instead of remote servers.</dd></div>
               <div><dt>Utilization</dt><dd>How much of the time hardware does useful work. Idle hardware still draws power.</dd></div>
               <div><dt>Manufacturing (embodied) impacts</dt><dd>Emissions, water and materials tied to making, shipping and disposing of hardware, not to running it.</dd></div>
+              <div><dt>PUE and WUE</dt><dd>Ratios that compare a facility’s total energy, or its water, with the energy its IT equipment uses. See <a href="#metrics-title">reading a facility report</a>.</dd></div>
+              <div><dt>Baseline water stress</dt><dd>A measure, used by the <a href="https://www.wri.org/research/baseline-water-stress-china">World Resources Institute</a>, that compares the water withdrawn in an area with the renewable supply available there.</dd></div>
               <div><dt>Withdrawal and consumption</dt><dd>Water taken from a source, and the part not returned to it. See <a href="#explore">the water pathway</a>.</dd></div>
             </dl>
           </div>
@@ -394,7 +441,7 @@
     <footer>
       <div class="wrap footer">
         <p><strong>PROJECT SPIRA</strong><br>A Voelori initiative in its early stages.</p>
-        <p>Evidence is a beginning. Care is a practice.<br><span class="footer-meta">Evidence snapshot: 9 November 2026</span></p><a href="#top">Back to top ↑</a>
+        <p>Evidence is a beginning. Care is a practice.<br><span class="footer-meta">Evidence snapshot: 13 December 2026</span></p><a href="#top">Back to top ↑</a>
       </div>
     </footer>
   </body>

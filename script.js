@@ -103,7 +103,7 @@ const workloads = {
 };
 const workload = document.querySelector('#workload');
 const workloadResult = document.querySelector('#workload-result');
-workload.hidden = false;
+document.querySelector('#workload-picker').hidden = false;
 workload.addEventListener('change', () => {
   const entry = workloads[workload.value];
   if (!entry) return;
@@ -152,7 +152,9 @@ function updateEnergy() {
   energyOut.total.textContent = `${fmt(total)} kWh`;
   energyOut.formula.textContent = `${watts} W × (${duration} ÷ 60 hours) ÷ 1,000 per session`;
   energyOut.extra.textContent = `${fmt(extra)} kWh`;
-  energyOut.extraFormula.textContent = `(${watts} W − ${idle} W) × (${duration} ÷ 60 hours) ÷ 1,000`;
+  energyOut.extraFormula.textContent = idle < watts
+    ? `(${watts} W − ${idle} W) × (${duration} ÷ 60 hours) ÷ 1,000`
+    : `${watts} W is not above the ${idle} W idle value, so nothing is added`;
   energyOut.year.textContent = `${fmt(extra * perWeek * 52)} kWh`;
   energyOut.yearFormula.textContent = `Per-session value above × ${perWeek} session${perWeek === 1 ? '' : 's'} a week × 52 weeks`;
   energyOut.warning.hidden = idle < watts;

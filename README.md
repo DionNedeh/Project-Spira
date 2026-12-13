@@ -11,11 +11,11 @@ The expected default GitHub Pages address is [https://dionnedeh.github.io/Projec
 | # | Section | Purpose |
 |---|---------|---------|
 | — | Hero | Introduction, with a slowly turning spiral (decorative) |
-| 01 | What we know so far | Published estimates on data-center electricity and water, plus a key for reading the numbers on the page |
+| 01 | What we know so far | Published estimates on data-center electricity and water, where demand is concentrated, why per-request energy varies, and why water estimates disagree, plus a key for reading the numbers on the page |
 | 02 | Where does the water go? | Four expandable steps (data center, grid, watershed, your own device) and a withdrawal-vs-consumption illustration |
 | 03 | Exploring a more local path | Voelori’s position on local AI, what running locally can and cannot change |
 | 04 | Right task. Right place. | Interactive tools comparing local and centralized computing |
-| 05 | Small actions, wider care | Practical actions and questions for a local data-center proposal |
+| 05 | Small actions, wider care | Practical actions, questions for a local data-center proposal, and how to read PUE, WUE and EU reporting |
 | 06 | Help beyond the screen | Independent organizations working on broader environmental and water issues |
 | 07 | Follow the evidence | Grouped sources and key terms |
 

@@ -161,3 +161,97 @@ function updateEnergy() {
 }
 energyInputs.forEach(input => input.addEventListener('input', updateEnergy));
 updateEnergy();
+
+// What does this claim leave out? Example wording only. No footprint is calculated.
+// The query claim in index.html matches this entry; keep the two together.
+const claims = {
+  query: {
+    line: 'One query has one footprint.',
+    means: 'A published figure can describe one task, on one system, inside a boundary the source chose.',
+    gaps: [
+      ['Which task', 'A short text reply and a heavier job, such as video or a long reasoning run, are different kinds of work. The evidence section explains why this page gives no single per-query figure.'],
+      ['What is counted', 'On-site cooling water, water used to generate electricity, and the making of hardware are different boundaries. A smaller figure may be the narrower question.'],
+      ['Measured or modeled', 'A reading from one setup is not a model of every setup, and a model is not a measurement of a device you own.'],
+      ['What stays outside', 'Training, idle equipment, and the electricity supply can sit outside a per-query figure even when the arithmetic is careful.']
+    ],
+    ask: 'Which task, which system, and which boundary does this figure describe?'
+  },
+  pue: {
+    line: 'A low PUE means a small impact.',
+    means: 'PUE divides a facility’s total energy by the energy its IT equipment uses. It describes the overhead share, not the size of the impact, and only if the ratio was built that way.',
+    gaps: [
+      ['Not a total', 'The ratio can look better while the facility uses more electricity. It does not say how much useful work the computers do.'],
+      ['Electricity supply', 'PUE does not say how the electricity was generated, or whether generating it uses water somewhere else.'],
+      ['Water beside it', 'Cooling that uses less water tends to use more energy, so an energy ratio is not a water result. A WUE needs its own definition.'],
+      ['How it was made', 'A design target, a favorable short period, and a measured full year are different kinds of claims.']
+    ],
+    ask: 'Was this measured over a full year, and which electricity and water totals does the ratio leave out?'
+  },
+  water: {
+    line: 'This facility uses very little water.',
+    means: 'A water quantity or ratio was stated for some boundary. The word “uses” does not say which boundary.',
+    gaps: [
+      ['Withdrawal or consumption', 'Water taken from a source and water not returned are different questions. Water that is returned can still differ in temperature or quality.'],
+      ['On site or upstream', 'Cooling at the facility and water used to generate its electricity are different places. A facility figure can leave out the upstream share, which the evidence section describes as the largest part of water use in the value chain.'],
+      ['Place and season', 'The same quantity can matter differently across watersheds, droughts, and other users. An annual or wide-area figure does not settle a particular dry season.'],
+      ['Which ratio', 'If the claim quotes a WUE, the open point is whether it counts water entering the site or also water used to generate electricity.']
+    ],
+    ask: 'Is this withdrawal or consumption, on site only or including power generation, and what changes in a dry year?'
+  },
+  local: {
+    line: 'On your device, this is greener.',
+    means: 'If the task truly runs on the device, that request does not use data-center servers or their cooling.',
+    gaps: [
+      ['Device electricity', 'The phone or computer still draws power from a battery or an outlet. Generating that electricity can involve emissions and indirect water use.'],
+      ['Making hardware', 'Buying a device for the task adds manufacturing impacts. Keeping capable equipment in use delays a replacement.'],
+      ['Remote steps', 'Training, downloads, search, and a cloud fallback can still rely on remote infrastructure.'],
+      ['The same outcome', 'A lower-power device can take longer. A shared server can be efficient when it is well used. Moving the task does not by itself show a lower total impact.']
+    ],
+    ask: 'Does this task stay on the device, and which electricity, hardware, and remote steps remain?'
+  }
+};
+const claimOptions = document.querySelector('#claim-options');
+const claimResult = document.querySelector('#claim-result');
+claimOptions.hidden = false;
+function renderClaim(id) {
+  const claim = claims[id];
+  if (!claim) return;
+  const kicker = document.createElement('p');
+  kicker.className = 'claim-kicker';
+  kicker.textContent = 'Example wording';
+  const line = document.createElement('p');
+  line.className = 'claim-line';
+  line.textContent = claim.line;
+  const means = document.createElement('p');
+  means.className = 'claim-means';
+  const meansLabel = document.createElement('strong');
+  meansLabel.textContent = 'What it can mean. ';
+  means.append(meansLabel, claim.means);
+  const list = document.createElement('ul');
+  list.className = 'claim-gaps';
+  claim.gaps.forEach(([title, text]) => {
+    const item = document.createElement('li');
+    const label = document.createElement('p');
+    label.className = 'claim-gap-label';
+    label.textContent = 'Left open';
+    const heading = document.createElement('h4');
+    heading.textContent = title;
+    const body = document.createElement('p');
+    body.textContent = text;
+    item.append(label, heading, body);
+    list.append(item);
+  });
+  const ask = document.createElement('p');
+  ask.className = 'claim-ask';
+  const askLabel = document.createElement('strong');
+  askLabel.textContent = 'The open question. ';
+  ask.append(askLabel, claim.ask);
+  claimResult.replaceChildren(kicker, line, means, list, ask);
+}
+claimOptions.addEventListener('change', event => {
+  if (event.target.name !== 'claim') return;
+  renderClaim(event.target.value);
+});
+renderClaim(claimOptions.querySelector('input:checked').value);
+claimResult.setAttribute('aria-live', 'polite');
+claimResult.setAttribute('aria-atomic', 'true');

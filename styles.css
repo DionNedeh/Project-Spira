@@ -147,13 +147,14 @@ nav a { font-size: .85rem; text-decoration: none; }
 
 /* Where does the computing happen? */
 .trace { padding: 32px; background: var(--card); border: 1px solid var(--card-line); border-radius: 5px; margin-bottom: 24px; }
-.trace-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: end; }
-.trace-head p:not(.kind) { font-size: .95rem; margin-bottom: 0; }
-.trace-options { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
-.trace-options legend { font-size: .9rem; font-weight: 650; margin-bottom: 8px; padding: 0; }
-.trace-options label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; font-size: .92rem; background: #fff; }
-.trace-options label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #eef4e8; font-weight: 650; }
-.trace-options input { margin: 0; width: 18px; height: 18px; }
+.trace-head, .claim-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: end; }
+.claim-head { align-items: start; }
+.trace-head p:not(.kind), .claim-head p:not(.kind) { font-size: .95rem; margin-bottom: 0; }
+.trace-options, .claim-options { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.trace-options legend, .claim-options legend { font-size: .9rem; font-weight: 650; margin-bottom: 8px; padding: 0; }
+.trace-options label, .claim-options label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; font-size: .92rem; background: #fff; }
+.trace-options label:has(input:checked), .claim-options label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #eef4e8; font-weight: 650; }
+.trace-options input, .claim-options input { margin: 0; width: 18px; height: 18px; flex: 0 0 auto; }
 .trace-path { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .trace-path li { position: relative; padding: 20px 18px; border: 1px solid var(--card-line); border-top: 4px solid var(--card-line); border-radius: 4px; background: #fff; transition: border-color .25s, background .25s, opacity .25s; }
 .trace-path li:not(:last-child)::after { content: '→'; position: absolute; right: -13px; top: 22px; font-size: .9rem; color: #5d7f5f; z-index: 1; }
@@ -191,6 +192,17 @@ nav a { font-size: .85rem; text-decoration: none; }
 .comparison-note p:last-child { margin-bottom: 0; }
 
 /* ---------- Take action ---------- */
+.claim-reader { margin: 0 0 36px; padding: 32px; background: var(--card); border: 1px solid var(--card-line); border-radius: 5px; }
+.claim-kicker, .claim-gap-label { margin: 0 0 8px; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 750; }
+.claim-kicker { margin-top: 28px; }
+.claim-line { margin: 0; max-width: 22em; font-family: Georgia, serif; font-size: clamp(1.45rem, 2.2vw, 1.9rem); line-height: 1.25; letter-spacing: -.03em; }
+.claim-means { margin: 16px 0 0; max-width: 68ch; font-size: .95rem; }
+.claim-gaps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.claim-gaps li { min-width: 0; margin: 0; padding: 16px 16px 18px; border: 1px dashed var(--control); border-radius: 4px; background: #fff; }
+.claim-gaps h4 { margin: 0 0 6px; font-size: 1rem; }
+.claim-gaps p { margin: 0; font-size: .88rem; overflow-wrap: break-word; }
+.claim-ask { margin: 22px 0 0; padding: 14px 16px; background: #eef4e8; border-left: 3px solid #8eaf7d; font-size: .95rem; }
+.claim-reader .note { margin-top: 18px; }
 .action-list { border-top: 1px solid var(--rule); }
 .action-list article { display: grid; grid-template-columns: 1fr 4fr; gap: 20px; border-bottom: 1px solid var(--rule); padding: 28px 0; }
 .action-list article > span { font-size: .8rem; }
@@ -249,7 +261,7 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .trace-path { grid-template-columns: 1fr 1fr; }
   .trace-path li:nth-child(2)::after { content: none; }
-  .trace-head { grid-template-columns: 1fr; }
+  .trace-head, .claim-head { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .wrap { width: min(100% - 32px, 1160px); }
@@ -271,7 +283,8 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
   .metrics-box { padding: 24px; }
   .water-split, .question-box > p { grid-column: auto; }
   .local-grid { grid-template-columns: 1fr; gap: 10px; }
-  .trace { padding: 24px; }
+  .trace, .claim-reader { padding: 24px; }
+  .claim-gaps { grid-template-columns: 1fr; }
   .trace-path { grid-template-columns: 1fr; }
   .trace-path li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -17px; }
   .learning-grid { grid-template-columns: 1fr; }

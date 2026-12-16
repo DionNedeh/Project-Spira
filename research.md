@@ -144,3 +144,7 @@ Each figure below was checked against the source on 14 December 2026, unless a n
 - Whether the rating-scheme act has been published in the Official Journal.
 - Berkeley Lab's indirect water figure and its 2028 water projections.
 - The Wang et al. scenario assumptions, and the energy-label contents in the original text (see above).
+
+## Educational interaction (16 December 2026)
+
+- **What does this claim leave out?** A qualitative guide in the action section. The visitor picks one of four example sentences: a single per-query footprint, a low PUE treated as a small impact, a very small water figure, and a greener on-device choice. The guide says what that wording can mean and which boundaries it leaves open. It calculates no energy, water, or carbon figure. It adds no sources and no new measurements. The distinctions restate points already on the page. The sentences are examples of wording, not quotations, findings, or advice.

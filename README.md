@@ -15,7 +15,7 @@ The site is published with GitHub Pages at [https://dionnedeh.github.io/Project-
 | 02 | Where does the water go? | Four expandable steps (data center, grid, watershed, your own device) and a withdrawal-vs-consumption illustration |
 | 03 | Exploring a more local path | Voelori’s position on local AI, what running locally can and cannot change |
 | 04 | Right task. Right place. | Interactive tools comparing local and centralized computing |
-| 05 | Small actions, wider care | Practical actions (including keeping devices in use), questions for a local data-center proposal, and how to read PUE, WUE and EU reporting results |
+| 05 | Small actions, wider care | A qualitative guide to what four example claims leave unstated, practical actions (including keeping devices in use), questions for a local data-center proposal, and how to read PUE, WUE and EU reporting results |
 | 06 | Help beyond the screen | Independent organizations working on broader environmental and water issues |
 | 07 | Follow the evidence | Grouped sources and key terms |
 
@@ -33,6 +33,7 @@ Every tool carries one of three labels, explained on the page:
 | Where does the computing happen? | Qualitative guide | Which parts of the system (device, network, data center, training and hardware) a cloud, hybrid or fully on-device set-up relies on |
 | Could this work locally? | Qualitative guide | Decision prompts for example workloads |
 | Small watts still add up | Illustration | kWh = watts × hours ÷ 1,000, with an idle baseline and a yearly total, plus how to measure instead |
+| What does this claim leave out? | Qualitative guide | What four example claims do not establish: one footprint per query, a low PUE as a small impact, a very small water figure, and a greener on-device choice. No footprint is calculated |
 
 ## Editorial principles
 

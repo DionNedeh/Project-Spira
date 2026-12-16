@@ -106,7 +106,7 @@
                 <dd>Questions and tradeoffs, with no numbers attached.</dd>
               </div>
             </dl>
-            <p>Spira has not measured any device, AI model or data center. It gives no per-prompt footprint and no estimate of environmental savings. The tools are not an energy audit or other professional advice.</p>
+            <p>Spira has not measured any device, AI model or data center. It gives no per-prompt footprint and no estimate of environmental savings. The tools are not an energy audit or other professional advice. <a href="#claim-reader">Practice on an example claim</a>.</p>
           </div>
         </div>
       </section>
@@ -307,7 +307,55 @@
               <p class="eyebrow">05 / Participate</p>
               <h2>Small actions, wider care</h2>
             </div>
-            <p>There is no universal per-prompt footprint. Focus on useful action and ask for better information.</p>
+            <p>There is no universal per-prompt footprint. The guide below shows what four example claims leave unstated. Focus on useful action and ask for better information.</p>
+          </div>
+          <div class="claim-reader" id="claim-reader">
+            <div class="claim-head">
+              <div>
+                <p class="kind kind-guide">Qualitative guide</p>
+                <h3 id="claim-title">What does this claim leave out?</h3>
+                <p>Choose an example sentence you might hear about a query, a facility, or a device. The guide says what that wording can mean and what it leaves unstated. It does not calculate a footprint, measure anything, or advise you on a real decision.</p>
+              </div>
+              <fieldset class="claim-options" id="claim-options" hidden>
+                <legend>An example claim</legend>
+                <label><input type="radio" name="claim" value="query" checked><span>One query has one footprint.</span></label>
+                <label><input type="radio" name="claim" value="pue"><span>A low PUE means a small impact.</span></label>
+                <label><input type="radio" name="claim" value="water"><span>This facility uses very little water.</span></label>
+                <label><input type="radio" name="claim" value="local"><span>On your device, this is greener.</span></label>
+              </fieldset>
+            </div>
+            <div id="claim-result">
+              <p class="claim-kicker">Example wording</p>
+              <p class="claim-line">One query has one footprint.</p>
+              <p class="claim-means"><strong>What it can mean.</strong> A published figure can describe one task, on one system, inside a boundary the source chose.</p>
+              <ul class="claim-gaps">
+                <li>
+                  <p class="claim-gap-label">Left open</p>
+                  <h4>Which task</h4>
+                  <p>A short text reply and a heavier job, such as video or a long reasoning run, are different kinds of work. The evidence section explains why this page gives no single per-query figure.</p>
+                </li>
+                <li>
+                  <p class="claim-gap-label">Left open</p>
+                  <h4>What is counted</h4>
+                  <p>On-site cooling water, water used to generate electricity, and the making of hardware are different boundaries. A smaller figure may be the narrower question.</p>
+                </li>
+                <li>
+                  <p class="claim-gap-label">Left open</p>
+                  <h4>Measured or modeled</h4>
+                  <p>A reading from one setup is not a model of every setup, and a model is not a measurement of a device you own.</p>
+                </li>
+                <li>
+                  <p class="claim-gap-label">Left open</p>
+                  <h4>What stays outside</h4>
+                  <p>Training, idle equipment, and the electricity supply can sit outside a per-query figure even when the arithmetic is careful.</p>
+                </li>
+              </ul>
+              <p class="claim-ask"><strong>The open question.</strong> Which task, which system, and which boundary does this figure describe?</p>
+            </div>
+            <p class="note">These are example sentences, not findings. The guide is not a measurement, a rating of any facility or product, or professional advice. The distinctions are the ones already made in <a href="#evidence">the evidence</a>, <a href="#explore">the water pathway</a>, <a href="#local-ai">local AI</a>, and <a href="#metrics">reading a facility report</a>.</p>
+            <noscript>
+              <p class="note">With JavaScript, you can switch among four example claims. A low PUE describes an overhead ratio, not a total impact. A small water figure may be withdrawal or consumption, on site only or including power generation. Running a task on your device can move that request off data-center servers and still leave device electricity, hardware manufacturing, and any remote steps in the picture.</p>
+            </noscript>
           </div>
           <div class="action-list">
             <article><span>01</span>

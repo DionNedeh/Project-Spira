@@ -1,5 +1,9 @@
 # Project Spira — research and source notes
 
+**About these notes.** They support an educational page. They are not professional, financial, investment, tax, legal, engineering, or environmental advice, and they are not an audit or a certification. Summaries of laws and figures can go out of date; the cited sources control. Spira does not collect donations or advise on tax treatment.
+
+**Privacy.** The main page does not set cookies, use analytics, or load third-party code. GitHub Pages also publishes this file as [research.html](research.html), using GitHub’s default theme, which loads a heading-link script from cdnjs.cloudflare.com. GitHub Pages logs visitors’ IP addresses for security ([data collection](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection)).
+
 Evidence snapshot: 14 December 2026 (previously 13 December and 9 November 2026). This is a focused initial review, not a systematic literature review, independent audit, or certification of any organization. Sources and organizations should be rechecked before publication and periodically thereafter.
 
 ## Evidence

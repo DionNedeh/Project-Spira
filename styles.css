@@ -149,12 +149,15 @@ nav a { font-size: .85rem; text-decoration: none; }
 .trace { padding: 32px; background: var(--card); border: 1px solid var(--card-line); border-radius: 5px; margin-bottom: 24px; }
 .trace-head, .claim-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: end; }
 .claim-head { align-items: start; }
+/* The choices stay hidden until JavaScript runs, and a hidden item still leaves its grid track. */
+.claim-head:has(.claim-options[hidden]) { grid-template-columns: 1fr; }
 .trace-head p:not(.kind), .claim-head p:not(.kind) { font-size: .95rem; margin-bottom: 0; }
 .trace-options, .claim-options { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
 .trace-options legend, .claim-options legend { font-size: .9rem; font-weight: 650; margin-bottom: 8px; padding: 0; }
 .trace-options label, .claim-options label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; font-size: .92rem; background: #fff; }
 .trace-options label:has(input:checked), .claim-options label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #eef4e8; font-weight: 650; }
 .trace-options input, .claim-options input { margin: 0; width: 18px; height: 18px; flex: 0 0 auto; }
+.claim-options input { accent-color: var(--ink); }
 .trace-path { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .trace-path li { position: relative; padding: 20px 18px; border: 1px solid var(--card-line); border-top: 4px solid var(--card-line); border-radius: 4px; background: #fff; transition: border-color .25s, background .25s, opacity .25s; }
 .trace-path li:not(:last-child)::after { content: '→'; position: absolute; right: -13px; top: 22px; font-size: .9rem; color: #5d7f5f; z-index: 1; }
@@ -201,6 +204,8 @@ nav a { font-size: .85rem; text-decoration: none; }
 .claim-gaps li { min-width: 0; margin: 0; padding: 16px 16px 18px; border: 1px dashed var(--control); border-radius: 4px; background: #fff; }
 .claim-gaps h4 { margin: 0 0 6px; font-size: 1rem; }
 .claim-gaps p { margin: 0; font-size: .88rem; overflow-wrap: break-word; }
+/* .claim-gaps p would otherwise override the shared label size and spacing. */
+.claim-gaps .claim-gap-label { margin-bottom: 8px; font-size: .7rem; }
 .claim-ask { margin: 22px 0 0; padding: 14px 16px; background: #eef4e8; border-left: 3px solid #8eaf7d; font-size: .95rem; }
 .claim-reader .note { margin-top: 18px; }
 .action-list { border-top: 1px solid var(--rule); }

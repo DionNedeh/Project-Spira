@@ -1,6 +1,6 @@
 # Project Spira
 
-Project Spira is Voelori’s early-stage public resource about the physical side of AI: the electricity and water behind data centers, how local (on-device) AI fits in, and practical ways to help. It is an educational page, not a fund, a measurement service or a carbon calculator.
+Project Spira is Voelori’s early-stage public resource about the physical side of AI: the electricity and water behind data centers, how local (on-device) AI fits in, and practical ways to help. It is an educational page, not a fund, a measurement service, a carbon calculator, or professional, financial, investment, tax, legal, engineering, or environmental advice.
 
 ## Website
 
@@ -39,7 +39,8 @@ Every tool carries one of three labels, explained on the page:
 - Spira has measured no device, AI model or data center. Do not add per-prompt footprints, savings estimates or comparisons that the cited sources do not support.
 - Illustrative defaults are arbitrary examples and must stay labeled as such.
 - Voelori advocates local AI and has more work planned. Suitable local workloads can reduce reliance on major centralized AI infrastructure, but local devices still use electricity, and hardware manufacturing, workload efficiency, electricity sources and remaining remote dependencies all affect the comparison. Do not claim local AI is universally greener.
-- Giving options are starting points, not offsets, partners or endorsements.
+- Giving options are starting points, not offsets, partners, endorsements, or a solicitation. The page does not advise on tax treatment.
+- Say on the page itself that Spira is an educational resource and not professional, financial, or investment advice. That statement lives in the hero, the introduction, the footer notice, and the tops of `research.md` and `PROJECT.md`, because GitHub Pages publishes those files as well. Do not drop it.
 
 See [research.md](research.md) for sources, scope, limitations and organization-review notes.
 
@@ -54,7 +55,7 @@ research.md   Sources, limitations and a log of content decisions
 PROJECT.md    Short project status
 ```
 
-There is no build step and there are no dependencies.
+There is no local build step and there are no dependencies. GitHub Pages still runs its default Jekyll processing, which publishes `research.md` and `PROJECT.md` as HTML pages with GitHub’s theme. Those HTML pages load a heading-link script from cdnjs.cloudflare.com. `index.html` does not. The notices at the top of the Markdown files say so.
 
 ## Preview locally
 
@@ -69,6 +70,7 @@ Then visit `http://localhost:8000/`.
 ## Maintenance notes
 
 - **Evidence date:** the snapshot date appears in the evidence section note, the footer and `research.md`. Update all three together after re-checking sources.
+- **Notices:** if the educational notice changes, update the footer of `index.html` and the notices at the top of `research.md` and `PROJECT.md` together. `README.md` is also served as a file on the site.
 - **Content Security Policy:** `index.html` allows scripts, styles and images from the site itself only. Keep JavaScript in `script.js` and styles in `styles.css`; inline `<script>` blocks and `style=""` attributes will be blocked.
 - **Scripts:** write dynamic text with `textContent` or `replaceChildren`, never `innerHTML`.
 - **Accessibility:** use native controls (select, radio fieldset, range with `<output>`), keep visible focus outlines, and don’t rely on color alone. Content and controls must work without JavaScript or show a `<noscript>` summary.

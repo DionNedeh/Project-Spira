@@ -229,6 +229,10 @@ nav a { font-size: .85rem; text-decoration: none; }
 .glossary dt { font-weight: 700; font-size: .95rem; }
 .glossary dd { margin: 2px 0 0; font-size: .9rem; }
 footer { background: #d8e7d3; padding: 35px 0; }
+.site-notice { max-width: 760px; margin-bottom: 28px; }
+.site-notice h2 { font-family: inherit; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 750; line-height: 1.4; margin-bottom: 10px; }
+.site-notice p { margin: 0 0 10px; font-size: .85rem; max-width: 760px; }
+.site-notice p:last-child { margin-bottom: 0; }
 .footer { display: flex; justify-content: space-between; gap: 20px; align-items: start; font-size: .85rem; }
 .footer p { margin: 0; }
 .footer-meta { font-size: .78rem; opacity: .8; }

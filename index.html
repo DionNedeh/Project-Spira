@@ -55,15 +55,18 @@
           <div class="cards">
             <article><span class="number">01</span>
               <h3>Electricity is growing</h3>
-              <p>The International Energy Agency estimates global data centers used about <strong>415 TWh in 2024</strong>, roughly 1.5% of world electricity consumption. In its 2026 update, IEA estimates demand grew about 17% in 2025, to around 485 TWh, and its central projection is about 950 TWh in 2030, around 3% of global electricity demand. These figures cover more than AI; the future is uncertain.</p><a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">Read IEA’s 2026 update ↗</a>
+              <p>The International Energy Agency estimates global data centers used about <strong>415 TWh in 2024</strong>, roughly 1.5% of world electricity consumption. In its 2026 update, IEA estimates demand grew about 17% in 2025, to around 485 TWh, and its central projection is about 950 TWh in 2030, around 3% of global electricity demand. Its World Energy Outlook, published in November 2026, has data-center use doubling to about 1,000 TWh by 2030 in its stated-policies scenario. These figures cover more than AI; the future is uncertain.</p>
+              <p class="card-links"><a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">IEA’s 2026 update ↗</a><a href="https://www.iea.org/reports/world-energy-outlook-2026/overview-and-key-findings">World Energy Outlook 2026 ↗</a></p>
             </article>
             <article><span class="number">02</span>
               <h3>Water has many paths</h3>
-              <p>Water can be consumed in cooling at a facility and indirectly in electricity generation. IEA notes that the largest share of water use in the data-center value chain is upstream, in power generation, and that cooling which uses less water tends to use more energy. Berkeley Lab estimates U.S. data centers directly consumed about <strong>66 billion liters</strong> of water in 2023, up from 21.2 billion in 2014; that total leaves out water used to generate their electricity.</p><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">Explore Berkeley Lab’s U.S. report ↗</a>
+              <p>Water can be consumed in cooling at a facility and indirectly in electricity generation. IEA notes that the largest share of water use in the data-center value chain is upstream, in power generation, and that cooling which uses less water tends to use more energy. Berkeley Lab estimates U.S. data centers directly consumed about <strong>66 billion liters</strong> of water in 2023, up from 21.2 billion in 2014; that total leaves out water used to generate their electricity. A December 2026 preprint, using a different method, traces 1,451 data centers in the contiguous United States and estimates that in 2024 they consumed about 57 billion liters on site and about 86 billion liters at the power plants supplying them, not counting evaporation from hydropower reservoirs.</p>
+              <p class="card-links"><a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report">Berkeley Lab’s U.S. report ↗</a><a href="https://arxiv.org/abs/2612.11647">The 2024 water study (preprint) ↗</a></p>
             </article>
             <article><span class="number">03</span>
               <h3>Local context matters</h3>
-              <p>IEA finds that nearly 40% of the AI-dedicated data-center capacity it identified is in areas with high or extremely high baseline water stress. Even so, a global total cannot tell a community what a particular facility will use or how its water supply and power system will be affected. Ask for local, independently verifiable information.</p><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">Read IEA’s discussion ↗</a>
+              <p>IEA finds that nearly 40% of the AI-dedicated data-center capacity it identified is in areas with high or extremely high baseline water stress. A December 2026 preprint on data centers in the contiguous United States finds that the fresh water they consumed in 2024, on site and through their electricity, came from 857 of 86,733 subwatersheds (small drainage areas), with 55 supplying half of it. Averaged across those areas, use in July and August ran about 35% above the monthly average. A global or national total cannot tell a community what a particular facility will use or how its water supply and power system will be affected. Ask for local, independently verifiable information.</p>
+              <p class="card-links"><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">IEA’s discussion ↗</a><a href="https://arxiv.org/abs/2612.11647">The watershed study (preprint) ↗</a></p>
             </article>
             <article><span class="number">04</span>
               <h3>Some places carry more</h3>
@@ -72,7 +75,8 @@
             </article>
             <article><span class="number">05</span>
               <h3>Requests vary widely</h3>
-              <p>IEA reports that energy use per AI task has fallen by at least an order of magnitude a year recently, while video generation, reasoning and agentic tasks can use hundreds or thousands of times more energy per query than simple text generation. A measurement study on data-center GPUs found up to 25-fold energy differences between language-model task types. This is why Spira gives no single per-prompt figure.</p><a href="https://arxiv.org/abs/2601.22076">See a measurement study (preprint) ↗</a>
+              <p>IEA reports that energy use per AI task has fallen by at least an order of magnitude a year recently, while video generation, reasoning and agentic tasks can use hundreds or thousands of times more energy per query than simple text generation. A measurement study on data-center GPUs found up to 25-fold energy differences between language-model task types. Even within one service the spread is wide: in OpenAI’s own December 2026 report on ChatGPT and Codex, the average query used nearly nine times the electricity of the median query. That report draws on about a quarter of the company’s inference capacity in one month, and its headline figures leave out training. This is why Spira gives no single per-prompt figure.</p>
+              <p class="card-links"><a href="https://arxiv.org/abs/2601.22076">A measurement study (preprint) ↗</a><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">OpenAI’s report (company-published) ↗</a></p>
             </article>
             <article><span class="number">06</span>
               <h3>Water estimates disagree</h3>
@@ -88,8 +92,13 @@
               <p>Servers, phones and computers all have to be made and eventually discarded. The world generated about <strong>62 million tonnes</strong> of electronic waste in 2022, and only 22.3% was documented as formally collected and recycled. One peer-reviewed study projects that generative AI could add 1.2 to 5.0 million tonnes over 2020–2030, and that circular-economy strategies could cut that by 16% to 86%.</p>
               <p class="card-links"><a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx">Global E-waste Monitor 2024 ↗</a><a href="https://doi.org/10.1038/s43588-024-00712-6">The generative-AI study ↗</a></p>
             </article>
+            <article><span class="number">09</span>
+              <h3>Requests are not yet demand</h3>
+              <p>Grid connection requests show what developers hope to build, not what will run. In Great Britain, an analysis the energy regulator Ofgem published in December 2026 identified <strong>373 data-center projects</strong> seeking 75.8 GW of connections, and said there is significant uncertainty over which will ever be switched on. In Nevada, a Desert Research Institute report notes that data-center capacity requests to the utility NV Energy grew from 5,900 MW by 2033, as the utility described them in 2024, to 16,530 MW by 2036 in its 2026 resource plan. Treat a headline built on requested capacity as a plan, not a measurement.</p>
+              <p class="card-links"><a href="https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf">Ofgem’s queue analysis (PDF) ↗</a><a href="https://www.dri.edu/wp-content/uploads/Data_Center_Report_11_18_2026.pdf">The Nevada report (PDF) ↗</a></p>
+            </article>
           </div>
-          <p class="note">Evidence snapshot: 14 December 2026. Estimates can change as better data become available. See the <a href="research.md">research notes</a> for scope and limitations.</p>
+          <p class="note">Evidence snapshot: 22 December 2026. Estimates can change as better data become available. See the <a href="research.md">research notes</a> for scope and limitations.</p>
           <div class="reading-key" role="group" aria-labelledby="key-title">
             <h3 id="key-title">How to read the numbers on this page</h3>
             <dl>
@@ -152,6 +161,7 @@
               <h3>Withdrawal ≠ consumption</h3>
             </div>
             <p><strong>Withdrawal</strong> is water taken from a source. <strong>Consumption</strong> is the portion not returned immediately to the same source, for example through evaporation. They answer different questions and should not be treated as interchangeable.</p>
+            <p class="terms-evidence">How far apart they are varies a great deal. A September 2026 Pacific Institute brief compiled annual withdrawals for 65 data centers from two company reports and one journal article. Among the 36 that also reported consumption, an estimated 10% to 94% of the withdrawn water was consumed, with a median of 74% and an average of 59%. The brief notes that cooling technology was not consistently reported. <a href="https://pacinst.org/wp-content/uploads/2026/09/Issue-Brief_AI-Data-Centers-2026_Final.pdf">Read the brief (PDF) ↗</a></p>
             <div class="water-split" id="water-split" hidden>
               <p class="kind kind-illustration">Concept illustration</p>
               <label for="evaporated">Imagine 100 units of water withdrawn. Share not returned: <output id="evaporated-value" for="evaporated">50%</output></label><input id="evaporated" type="range" min="0" max="100" step="5" value="50">
@@ -420,9 +430,10 @@
               </dl>
               <p>The two can pull against each other: IEA notes that cooling which uses less water tends to use more energy. Berkeley Lab estimates that average PUE across U.S. data centers fell from 1.6 in 2014 to 1.4 in 2023, and cautions that real facilities will likely not perform as well as its simulations assume.</p>
               <p>In the European Union, data centers with at least 500 kW of installed IT power must report energy and water data, including the inputs for PUE and WUE, to a European database each year. The Commission publishes aggregated figures and keeps each facility’s data confidential. In the first round of reporting, in 2024, about 770 data centers reported, around 36% of those the Commission estimates are covered. Its September 2026 report gives an energy-weighted average PUE of about 1.36 and finds that only about 1.8% of the heat data centers generate is reused. It judged about 70% of the reported data reliable.</p>
-              <p>Also in September 2026, the Commission adopted an act that would give each covered data center a public label based on PUE and WUE classes, with the first labels expected from August 2027. It takes effect 20 days after publication in the EU’s Official Journal, which Spira had not been able to confirm by 14 December 2026. The Commission is also preparing minimum performance standards and plans a proposal in 2027.</p>
+              <p>Also in September 2026, the Commission adopted an act that would give each covered data center a public label based on PUE and WUE classes, with the first labels expected from August 2027. It is not yet in force. The European Parliament and the Council can object during a scrutiny period, which Parliament extended by two months in October 2026; by Spira’s count that runs to about 21 January 2027. On 22 December 2026, Parliament’s Legislative Observatory still listed the act as awaiting a committee decision. If neither institution objects, it takes effect 20 days after publication in the EU’s Official Journal. The Commission is also preparing minimum performance standards and plans a proposal in 2027.</p>
+              <p>In the United States, a bipartisan bill introduced in Congress in December 2026 would require owners and operators of AI data centers to report their electricity and water consumption each year to the Energy Information Administration, which would publish aggregated or anonymized figures. This is based on the sponsors’ announcements, not the bill text. A bill is a proposal and may never become law.</p>
               <p>This box is a plain-language summary for general education, not legal advice. The official texts control.</p>
-              <p class="metrics-links"><a href="https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj/eng">EU Delegated Regulation 2024/1364 ↗</a><a href="https://energy.ec.europa.eu/document/download/8a87a5fe-0260-462a-b165-09f1496d1aa0_en?filename=COM_2026_500_1_EN_ACT_part1_v4.pdf">Commission’s 2026 report on data centres (PDF) ↗</a><a href="https://energy.ec.europa.eu/document/download/b073ba9b-82a8-45cb-b8ba-78dad149e941_en?filename=C_2026_3472_1_EN_ACT_part1_v9.pdf">Commission’s 2026 rating-scheme act (PDF) ↗</a></p>
+              <p class="metrics-links"><a href="https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj/eng">EU Delegated Regulation 2024/1364 ↗</a><a href="https://energy.ec.europa.eu/document/download/8a87a5fe-0260-462a-b165-09f1496d1aa0_en?filename=COM_2026_500_1_EN_ACT_part1_v4.pdf">Commission’s 2026 report on data centres (PDF) ↗</a><a href="https://energy.ec.europa.eu/document/download/b073ba9b-82a8-45cb-b8ba-78dad149e941_en?filename=C_2026_3472_1_EN_ACT_part1_v9.pdf">Commission’s 2026 rating-scheme act (PDF) ↗</a><a href="https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026%2F2895%28DEA%29">Parliament’s file on the act ↗</a><a href="https://langworthy.house.gov/media/press-releases/congressman-langworthy-senator-gallego-introduce-bipartisan-legislation-bring">U.S. bill sponsor’s announcement ↗</a></p>
             </div>
           </div>
         </div>
@@ -468,14 +479,22 @@
                 <li><a href="https://www.iea.org/reports/energy-and-ai/ai-and-climate-change">International Energy Agency — Energy and AI, AI and climate change</a></li>
                 <li><a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">International Energy Agency — Key Questions on Energy and AI (2026), executive summary</a></li>
                 <li><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">International Energy Agency — Powering Artificial Intelligence (2026), executive summary</a></li>
+                <li><a href="https://www.iea.org/reports/world-energy-outlook-2026/overview-and-key-findings">International Energy Agency — World Energy Outlook 2026, overview and key findings</a></li>
                 <li><a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/">Central Statistics Office (Ireland) — Data Centres Metered Electricity Consumption 2025</a></li>
                 <li><a href="https://arxiv.org/abs/2610.04735">Masanet — Estimating data center water use: Best practices and critical questions (preprint, 2026)</a></li>
+                <li><a href="https://arxiv.org/abs/2612.11647">Han, Wu, Wierman and Ren — Every Liter Has a ZIP Code: U.S. data center water consumption across subwatersheds (preprint, 2026)</a></li>
+                <li><a href="https://pacinst.org/wp-content/uploads/2026/09/Issue-Brief_AI-Data-Centers-2026_Final.pdf">Cooley and Shimabuku, Pacific Institute — How Much Water Do Data Centers Use? And Why Does It Matter? (issue brief, 2026, PDF)</a></li>
+                <li><a href="https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf">Ofgem — Demand Connections: Data Centre Queue Analysis (7 December 2026, PDF)</a></li>
+                <li><a href="https://www.dri.edu/wp-content/uploads/Data_Center_Report_11_18_2026.pdf">Henzl and McKenna, Desert Research Institute — Data Center Water and Electricity Consumption in Nevada (updated November 2026, PDF)</a></li>
+                <li><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">OpenAI — How much water and electricity does AI use? (company-published report, 9 December 2026)</a></li>
               </ul>
               <h3>Reporting rules</h3>
               <ul>
                 <li><a href="https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj/eng">European Commission — Delegated Regulation (EU) 2024/1364, first phase of a Union rating scheme for data centres</a></li>
                 <li><a href="https://energy.ec.europa.eu/document/download/b073ba9b-82a8-45cb-b8ba-78dad149e941_en?filename=C_2026_3472_1_EN_ACT_part1_v9.pdf">European Commission — Delegated Regulation C(2026) 3472 on a common Union rating scheme for data centres (adopted by the Commission on 21 September 2026, PDF)</a></li>
                 <li><a href="https://energy.ec.europa.eu/document/download/8a87a5fe-0260-462a-b165-09f1496d1aa0_en?filename=COM_2026_500_1_EN_ACT_part1_v4.pdf">European Commission — Report on the energy efficiency of data centres in the EU, COM(2026) 500 (21 September 2026, PDF)</a></li>
+                <li><a href="https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026%2F2895%28DEA%29">European Parliament, Legislative Observatory — Procedure file 2026/2895(DEA), common Union rating scheme for data centres</a></li>
+                <li><a href="https://langworthy.house.gov/media/press-releases/congressman-langworthy-senator-gallego-introduce-bipartisan-legislation-bring">Office of Rep. Langworthy — Announcement of the Artificial Intelligence Data Center Energy and Water Transparency Act of 2026 (H.R. 11554, introduced, not enacted)</a></li>
               </ul>
             </div>
             <div>
@@ -505,6 +524,7 @@
               <div><dt>Training</dt><dd>Building a model by processing large amounts of data, typically on many servers.</dd></div>
               <div><dt>Inference</dt><dd>Using a trained model to respond to a request.</dd></div>
               <div><dt>Local or on-device AI</dt><dd>Inference that runs on your own phone, computer or other hardware instead of remote servers.</dd></div>
+              <div><dt>Median and average</dt><dd>The median is the middle value of a set. The average (mean) can sit far above it when a few values are very large.</dd></div>
               <div><dt>Utilization</dt><dd>How much of the time hardware does useful work. Idle hardware still draws power.</dd></div>
               <div><dt>Manufacturing (embodied) impacts</dt><dd>Emissions, water and materials tied to making, shipping and disposing of hardware, not to running it.</dd></div>
               <div><dt>PUE and WUE</dt><dd>Ratios that compare a facility’s total energy, or its water, with the energy its IT equipment uses. See <a href="#metrics">reading a facility report</a>.</dd></div>
@@ -526,7 +546,7 @@
       </div>
       <div class="wrap footer">
         <p><strong>PROJECT SPIRA</strong><br>A Voelori initiative in its early stages.</p>
-        <p>Evidence is a beginning. Care is a practice.<br><span class="footer-meta">Evidence snapshot: 14 December 2026</span></p><a href="#top">Back to top ↑</a>
+        <p>Evidence is a beginning. Care is a practice.<br><span class="footer-meta">Evidence snapshot: 22 December 2026</span></p><a href="#top">Back to top ↑</a>
       </div>
     </footer>
   </body>

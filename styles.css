@@ -73,9 +73,13 @@ nav a { font-size: .85rem; text-decoration: none; }
 .section-heading > p { max-width: 470px; }
 
 /* ---------- Evidence ---------- */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+/* minmax(0, 1fr) keeps the columns equal even when a card spans more than one. */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .cards article { background: #f8faf4; padding: 30px; min-height: 300px; display: flex; flex-direction: column; align-items: flex-start; }
 .cards article > a, .card-links { margin-top: auto; }
+/* When the last row is not full, its last card widens so no slot is left empty. */
+.cards article:last-child:nth-child(3n + 1) { grid-column: span 3; }
+.cards article:last-child:nth-child(3n + 2) { grid-column: span 2; }
 .card-links { margin-bottom: 0; }
 .card-links a { display: block; }
 .card-links a + a { margin-top: 6px; }
@@ -114,7 +118,9 @@ nav a { font-size: .85rem; text-decoration: none; }
 .terms, .question-box { background: var(--green); padding: 30px; display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
 .terms h3, .terms p, .question-box p { margin-bottom: 0; }
 
-/* Withdrawal vs. consumption illustration. */
+/* Withdrawal vs. consumption: a published range, then the illustration. */
+.terms-evidence { grid-column: 2; font-size: .95rem; }
+.terms-evidence a { font-weight: 700; white-space: nowrap; }
 .water-split { grid-column: 2; }
 .water-split .kind { margin-bottom: 6px; }
 .water-split label { display: block; font-size: .9rem; font-weight: 650; margin: 6px 0 4px; }
@@ -263,7 +269,9 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards article:last-child:nth-child(n) { grid-column: auto; }
+  .cards article:last-child:nth-child(odd) { grid-column: span 2; }
   .trace-path { grid-template-columns: 1fr 1fr; }
   .trace-path li:nth-child(2)::after { content: none; }
   .trace-head, .claim-head { grid-template-columns: 1fr; }
@@ -278,6 +286,7 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
   .motion-toggle { top: 0; }
   .intro, .section { padding-block: 65px; }
   .cards, .giving-grid { grid-template-columns: 1fr; }
+  .cards article:last-child:nth-child(n) { grid-column: auto; }
   .cards article { min-height: 0; }
   .number { margin-bottom: 20px; }
   .reading-key { padding: 24px; }
@@ -286,7 +295,7 @@ nav a:hover, .text-link:hover { text-decoration: underline; }
   .pathway summary { gap: 16px; }
   .terms, .question-box, .metrics-box { grid-template-columns: 1fr; }
   .metrics-box { padding: 24px; }
-  .water-split, .question-box > p { grid-column: auto; }
+  .water-split, .terms-evidence, .question-box > p { grid-column: auto; }
   .local-grid { grid-template-columns: 1fr; gap: 10px; }
   .trace, .claim-reader { padding: 24px; }
   .claim-gaps { grid-template-columns: 1fr; }

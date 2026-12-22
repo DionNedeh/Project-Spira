@@ -11,11 +11,11 @@ The site is published with GitHub Pages at [https://dionnedeh.github.io/Project-
 | # | Section | Purpose |
 |---|---------|---------|
 | — | Hero | Introduction, with a slowly turning spiral (decorative) |
-| 01 | What we know so far | Published estimates on data-center electricity and water, where demand is concentrated, why per-request energy varies, why water estimates disagree, electricity sources and emissions, and hardware life cycles, plus a key for reading the numbers on the page |
-| 02 | Where does the water go? | Four expandable steps (data center, grid, watershed, your own device) and a withdrawal-vs-consumption illustration |
+| 01 | What we know so far | Published estimates on data-center electricity and water, where demand is concentrated, why per-request energy varies, why water estimates disagree, electricity sources and emissions, hardware life cycles, and why grid connection requests are not yet demand, plus a key for reading the numbers on the page |
+| 02 | Where does the water go? | Four expandable steps (data center, grid, watershed, your own device), a published range for how much withdrawn water is consumed, and a withdrawal-vs-consumption illustration |
 | 03 | Exploring a more local path | Voelori’s position on local AI, what running locally can and cannot change |
 | 04 | Right task. Right place. | Interactive tools comparing local and centralized computing |
-| 05 | Small actions, wider care | A qualitative guide to what four example claims leave unstated, practical actions (including keeping devices in use), questions for a local data-center proposal, and how to read PUE, WUE and EU reporting results |
+| 05 | Small actions, wider care | A qualitative guide to what four example claims leave unstated, practical actions (including keeping devices in use), questions for a local data-center proposal, and how to read PUE, WUE, EU reporting results and a proposed U.S. reporting bill |
 | 06 | Help beyond the screen | Independent organizations working on broader environmental and water issues |
 | 07 | Follow the evidence | Grouped sources and key terms |
 
